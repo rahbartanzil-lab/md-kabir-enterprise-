@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MD KABIR ENTERPRISE - Mallikpur Wholesale Store</title>
+  <style>
+    :root {
+      --primary: #064e3b;
+      --primary-light: #047857;
+      --accent: #16a34a;
+      --whatsapp: #25d366;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+    }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding-bottom: 95px;
+    }
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.18);
+    }
+    .brand h1 {
+      font-size: 0.98rem;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+      line-height: 1.2;
+    }
+    .brand p {
+      font-size: 0.68rem;
+      color: #a7f3d0;
+      margin-top: 2px;
+    }
+    .header-actions {
+      display: flex;
+      gap: 5px;
+      align-items: center;
+      flex-shrink: 0;
+    }
+    .call-btn {
+      background: #15803d;
+      color: white;
+      text-decoration: none;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .owner-btn {
+      background: #0f172a;
+      color: #fbbf24;
+      border: 1px solid #fbbf24;
+      padding: 6px 8px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .owner-btn.active {
+      background: #fbbf24;
+      color: #0f172a;
+    }
+    .banner {
+      background: #fef9c3;
+      color: #854d0e;
+      padding: 7px 12px;
+      text-align: center;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border-bottom: 1px solid #fde047;
+    }
+    .banner.owner-active {
+      background: #1e293b;
+      color: #fbbf24;
+      border-bottom: 2px solid #f59e0b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 14px;
+    }
+    .logout-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 4px 10px;
+      border-radius: 4px;
+      font-size: 0.72rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .controls-wrap {
+      background: white;
+      padding: 10px 12px;
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 54px;
+      z-index: 90;
+    }
+    .search-box {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+      outline: none;
+    }
+    .search-box:focus {
+      border-color: var(--primary);
+    }
+    .category-tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .category-tabs::-webkit-scrollbar {
+      display: none;
+    }
+    .cat-pill {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid #cbd5e1;
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .cat-pill.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+    .container {
+      max-width: 900px;
+      margin: 14px auto;
+      padding: 0 12px;
+    }
+    .custom-item-box {
+      display: none;
+      background: #fffbeb;
+      border: 1.5px dashed #f59e0b;
+      padding: 12px;
+      border-radius: 10px;
+      margin-bottom: 14px;
+    }
+    .custom-item-box h4 {
+      font-size: 0.82rem;
+      color: #92400e;
+      margin-bottom: 8px;
+    }
+    .custom-row {
+      display: flex;
+      gap: 8px;
+    }
+    .custom-row input {
+      padding: 8px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.82rem;
+    }
+    .custom-row button {
+      background: #d97706;
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+    @media (min-width: 600px) {
+      .grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      }
+    }
+    .card {
+      background: var(--card);
+      border-radius: 12px;
+      border: 1px solid #e2e8f0;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+    }
+    .pack-box {
+      height: 92px;
+      border-radius: 9px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      margin-bottom: 8px;
+      padding: 6px;
+      text-align: center;
+      overflow: hidden;
+      border: 1px solid rgba(0,0,0,0.08);
+    }
+    .pack-mrp {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      background: rgba(255,255,255,0.92);
+      color: #0f172a;
+      font-size: 0.62rem;
+      font-weight: 800;
+      padding: 2px 5px;
+      border-radius: 4px;
+      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
+    }
+    .pack-emoji {
+      font-size: 1.75rem;
+      line-height: 1.1;
+      margin-bottom: 3px;
+      filter: drop-shadow(0 2px 2px rgba(0,0,0,0.2));
+    }
+    .pack-logo {
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 4px;
+      background: rgba(0,0,0,0.28);
+      color: #ffffff;
+      max-width: 95%;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .item-title {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 3px;
+      line-height: 1.25;
+    }
+    .item-sub {
+      font-size: 0.71rem;
+      color: #0369a1;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .item-price {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+    .add-btn {
+      width: 100%;
+      background: white;
+      border: 1.5px solid var(--accent);
+      color: var(--accent);
+      padding: 7px 4px;
+      border-radius: 6px;
+      font-weight: 700;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .qty-control {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--accent);
+      border-radius: 6px;
+      color: white;
+      overflow: hidden;
+    }
+    .qty-control button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 1.1rem;
+      font-weight: 800;
+      padding: 5px 12px;
+      cursor: pointer;
+    }
+    .qty-count {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #0f172a;
+      color: white;
+      padding: 12px 16px;
+      display: none;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 100;
+      box-shadow: 0 -3px 12px rgba(0,0,0,0.25);
+    }
+    .cart-info small {
+      color: #94a3b8;
+      font-size: 0.75rem;
+      display: block;
+    }
+    .cart-total {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: #4ade80;
+    }
+    .view-cart-btn {
+      background: var(--whatsapp);
+      color: #052e16;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 0.85rem;
+      cursor: pointer;
+    }
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.65);
+      z-index: 200;
+      align-items: flex-end;
+      justify-content: center;
+    }
+    .modal-overlay.center-modal {
+      align-items: center;
+      padding: 16px;
+    }
+    .modal-content {
+      background: white;
+      width: 100%;
+      max-width: 500px;
+      max-height: 88vh;
+      border-radius: 16px 16px 0 0;
+      padding: 18px;
+      overflow-y: auto;
+    }
+    .center-modal .modal-content {
+      border-radius: 14px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+    }
+    .close-btn {
+      font-size: 1.4rem;
+      background: none;
+      border: none;
+      color: #64748b;
+      cursor: pointer;
+    }
+    .bill-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px dashed #e2e8f0;
+      font-size: 0.85rem;
+    }
+    .mini-qty {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-top: 4px;
+    }
+    .mini-qty button {
+      border: none;
+      background: none;
+      font-weight: 800;
+      font-size: 0.95rem;
+      color: var(--primary);
+      cursor: pointer;
+    }
+    .grand-total-box {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 12px;
+      border-radius: 8px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin: 14px 0;
+    }
+    .form-group {
+      margin-bottom: 10px;
+    }
+    .form-group label {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: #334155;
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group textarea, .form-group select {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.85rem;
+      background: white;
+    }
+    .submit-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #052e16;
+      border: none;
+      padding: 12px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 6px;
+    }
+    .clear-cart-btn {
+      width: 100%;
+      background: #f1f5f9;
+      color: #ef4444;
+      border: 1px solid #fecaca;
+      padding: 9px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 8px;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand">
+      <h1>MD KABIR ENTERPRISE</h1>
+      <p>Mallikpur • 9007916197 / 9831698996</p>
+    </div>
+    <div class="header-actions">
+      <a href="tel:+919007916197" class="call-btn">📞 Call 1</a>
+      <a href="tel:+919831698996" class="call-btn">📞 Call 2</a>
+      <button class="owner-btn" id="ownerHeaderBtn" onclick="handleOwnerClick()">🔐 Owner</button>
+    </div>
+  </header>
+
+  <div class="banner" id="modeBanner">
+    📍 Mallikpur Wholesale & Retail • Contact: 9007916197 / 9831698996
+  </div>
+
+  <div class="controls-wrap">
+    <input type="text" class="search-box" id="searchInput" placeholder="🔍 Samaan khojein (Lays, Good Day, JimJam, Chatkeens, Amul, Lux)..." oninput="renderProducts()">
+    <div class="category-tabs" id="categoryTabs">
+      <button class="cat-pill active" onclick="setCategory('All', this)">All Items (38)</button>
+      <button class="cat-pill" onclick="setCategory('Lays & Snacks', this)">🍟 Lays & Snacks</button>
+      <button class="cat-pill" onclick="setCategory('Chatkeens & Namkeen', this)">🥜 Chatkeens & Namkeen</button>
+      <button class="cat-pill" onclick="setCategory('Biscuits', this)">🍪 Biscuits</button>
+      <button class="cat-pill" onclick="setCategory('Dairy & Milk', this)">🥛 Dairy & Milk</button>
+      <button class="cat-pill" onclick="setCategory('Soap & Bath', this)">🧼 Soap & Bath</button>
+    </div>
+  </div>
+
+  <main class="container">
+    <div class="custom-item-box" id="ownerCustomBox">
+      <h4>➕ Koi alag samaan bill me jodein (Jo list me nahi hai):</h4>
+      <div class="custom-row">
+        <input type="text" id="customName" placeholder="Samaan ka naam" style="flex: 2;">
+        <input type="number" id="customPrice" placeholder="Rate ₹" style="flex: 1;">
+        <button onclick="addCustomItem()">+ Add</button>
+      </div>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+  </main>
+
+  <div class="cart-bar" id="cartBar">
+    <div class="cart-info">
+      <small id="cartCountText">0 Items Selected</small>
+      <div class="cart-total" id="cartTotalText">Total: ₹0</div>
+    </div>
+    <button class="view-cart-btn" id="bottomActionBtn" onclick="openCheckoutModal()">
+      View Bill & Order →
+    </button>
+  </div>
+
+  <div class="modal-overlay" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="modalTitle">Aapka Order Bill</h3>
+        <button class="close-btn" onclick="closeModal('checkoutModal')">✕</button>
+      </div>
+
+      <div id="billItemsList"></div>
+
+      <div class="grand-total-box">
+        <span>Total Bill Amount:</span>
+        <span id="modalGrandTotal">₹0</span>
+      </div>
+
+      <div id="customerFormSection">
+        <div class="form-group">
+          <label>Kis WhatsApp Number par Order Bhejna Hai? *</label>
+          <select id="targetShopWa">
+            <option value="919007916197">MD Kabir Enterprise (9007916197)</option>
+            <option value="919831698996">MD Kabir Enterprise - Alt (9831698996)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Aapka Naam *</label>
+          <input type="text" id="custName" placeholder="Apna naam likhein">
+        </div>
+        <div class="form-group">
+          <label>Aapka Mobile Number *</label>
+          <input type="tel" id="custPhone" placeholder="10-digit mobile number">
+        </div>
+        <div class="form-group">
+          <label>Poora Address (Mallikpur / Para / Landmark) *</label>
+          <textarea id="custAddress" rows="2" placeholder="Jaise: Mallikpur Station Road, Masjid ke paas"></textarea>
+        </div>
+        <button class="submit-btn" onclick="sendCustomerOrder()">
+          💬 WhatsApp par Order Bhejein
+        </button>
+      </div>
+
+      <div id="ownerFormSection" style="display: none;">
+        <div class="form-group">
+          <label>Customer ka WhatsApp Number *</label>
+          <input type="tel" id="walkinPhone" placeholder="Customer ka 10-digit WhatsApp number">
+        </div>
+        <div class="form-group">
+          <label>Customer ka Naam (Optional)</label>
+          <input type="text" id="walkinName" placeholder="Customer ka naam (agar likhna ho)">
+        </div>
+        <button class="submit-btn" onclick="sendOwnerBillToCustomer()">
+          📲 Complete & Customer ko WhatsApp Bill Bhejein
+        </button>
+      </div>
+
+      <button class="clear-cart-btn" onclick="clearCart()">🗑️ Poora Bill Clear Karein</button>
+    </div>
+  </div>
+
+  <div class="modal-overlay center-modal" id="loginModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3>🔐 Shop Owner Login</h3>
+        <button class="close-btn" onclick="closeModal('loginModal')">✕</button>
+      </div>
+      <div class="form-group">
+        <label>Owner ID (Email)</label>
+        <input type="email" id="loginIdInput" placeholder="ID enter karein">
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="loginPassInput" placeholder="Password enter karein">
+      </div>
+      <button class="submit-btn" style="background: #0f172a; color: #fbbf24;" onclick="verifyOwnerLogin()">
+        Login Karein
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const OWNER_ID = "rahebartanzil2007@gmail.com";
+    const OWNER_PASS = "@Rahebar321";
+
+    let isOwnerLoggedIn = sessionStorage.getItem("mdkabir_owner") === "true";
+    let selectedCategory = "All";
+    let customIdCounter = 1000;
+
+    let products = [
+      // Lays & Snacks
+      { id: 1, name: "Green Lays (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 53, category: "Lays & Snacks", bg: "linear-gradient(135deg, #22c55e, #15803d)", logo: "LAY'S ONION", mrp: "₹5 MRP", icon: "🥔" },
+      { id: 2, name: "Dark Green Lays (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 53, category: "Lays & Snacks", bg: "linear-gradient(135deg, #065f46, #022c22)", logo: "LAY'S HERB", mrp: "₹5 MRP", icon: "🌿" },
+      { id: 3, name: "Orange Lays (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 53, category: "Lays & Snacks", bg: "linear-gradient(135deg, #f97316, #c2410c)", logo: "LAY'S HOT", mrp: "₹5 MRP", icon: "🔥" },
+      { id: 4, name: "Blue Lays (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 53, category: "Lays & Snacks", bg: "linear-gradient(135deg, #2563eb, #1e3a8a)", logo: "LAY'S MASALA", mrp: "₹5 MRP", icon: "✨" },
+      { id: 5, name: "Yellow Lays (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 53, category: "Lays & Snacks", bg: "linear-gradient(135deg, #eab308, #a16207)", logo: "LAY'S CLASSIC", mrp: "₹5 MRP", icon: "🍟" },
+      { id: 6, name: "Red Lays (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 53, category: "Lays & Snacks", bg: "linear-gradient(135deg, #ef4444, #991b1b)", logo: "LAY'S TOMATO", mrp: "₹5 MRP", icon: "🍅" },
+      { id: 7, name: "Kurkure (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 52, category: "Lays & Snacks", bg: "linear-gradient(135deg, #ea580c, #9a3412)", logo: "KURKURE", mrp: "₹5 MRP", icon: "🌶️" },
+      { id: 8, name: "Bingo Mad Angles (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 52, category: "Lays & Snacks", bg: "linear-gradient(135deg, #facc15, #dc2626)", logo: "MAD ANGLES", mrp: "₹5 MRP", icon: "🔺" },
+      { id: 9, name: "Tedhe Medhe (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 52, category: "Lays & Snacks", bg: "linear-gradient(135deg, #db2777, #831843)", logo: "TEDHE MEDHE", mrp: "₹5 MRP", icon: "⚡" },
+
+      // Chatkeens & Namkeen
+      { id: 10, name: "Chatkeens Moong Dal (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 50, category: "Chatkeens & Namkeen", bg: "linear-gradient(135deg, #16a34a, #14532d)", logo: "MOONG DAL", mrp: "₹5 MRP", icon: "🟢" },
+      { id: 11, name: "Chatkeens Tasty Peanuts (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 50, category: "Chatkeens & Namkeen", bg: "linear-gradient(135deg, #dc2626, #7f1d1d)", logo: "TASTY PEANUTS", mrp: "₹5 MRP", icon: "🥜" },
+      { id: 12, name: "Chatkeens Bhujia Sev (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 50, category: "Chatkeens & Namkeen", bg: "linear-gradient(135deg, #f59e0b, #b45309)", logo: "BHUJIA SEV", mrp: "₹5 MRP", icon: "🍜" },
+      { id: 13, name: "Chatkeens Salted Peanuts (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 50, category: "Chatkeens & Namkeen", bg: "linear-gradient(135deg, #0284c7, #0c4a6e)", logo: "SALTED NUT", mrp: "₹5 MRP", icon: "🧂" },
+      { id: 14, name: "Chatkeens Hot 'n' Spicy Mix (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 50, category: "Chatkeens & Namkeen", bg: "linear-gradient(135deg, #e11d48, #881337)", logo: "HOT & SPICY", mrp: "₹5 MRP", icon: "🌶️" },
+      { id: 15, name: "Chatkeens Khatta Meetha Mix (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 50, category: "Chatkeens & Namkeen", bg: "linear-gradient(135deg, #7c3aed, #4c1d95)", logo: "KHATTA MEETHA", mrp: "₹5 MRP", icon: "🥨" },
+
+      // Biscuits
+      { id: 16, name: "Good Day Biscuit (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 54, category: "Biscuits", bg: "linear-gradient(135deg, #dc2626, #b91c1c)", logo: "GOOD DAY", mrp: "₹5 MRP", icon: "🍪" },
+      { id: 17, name: "Mom's Magic Biscuit (₹5 Wala)", sub: "1 Chain (12 Pcs)", rate: 54, category: "Biscuits", bg: "linear-gradient(135deg, #b91c1c, #7f1d1d)", logo: "MOM'S MAGIC", mrp: "₹5 MRP", icon: "❤️" },
+      { id: 18, name: "Tiger Crunch Biscuit (₹5 Wala)", sub: "1 Cha
